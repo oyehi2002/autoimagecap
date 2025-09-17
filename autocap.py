@@ -24,7 +24,14 @@ class ImageCaptioner:
         try:
             image = Image.open(BytesIO(image_bytes)).convert('RGB')
             inputs = self.processor(images=image, return_tensors="pt")
-            outputs = self.model.generate(**inputs, max_length=25, num_beams=5)
+            outputs = self.model.generate(
+                **inputs,
+                max_length=10,
+                min_length=3,
+                num_beams=3,
+                do_sample=True,
+                temperature=0.7
+            )
             caption = self.processor.decode(
                 outputs[0], skip_special_tokens=True)
             return caption
